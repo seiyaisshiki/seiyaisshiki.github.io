@@ -21,6 +21,7 @@ pnpm dev
 | 研究テーマ | `src/content/en/research.md` |
 | 論文・その他の業績 | `src/content/en/publications.md` |
 | 学会発表・ポスター | `src/content/en/presentations.md` |
+| Vlog（フィールドノート・動画へのリンク） | `src/content/en/vlog.md` |
 | CV の本文 | `src/content/en/cv.md` |
 | 連絡先の補足 | `src/content/en/contact.md` |
 | 所属・研究分野・メール・CV ファイル・トップ写真 | `src/data/profile.ts` |
@@ -40,6 +41,22 @@ figures:
 ```
 
 トップ写真は `profile.ts` の `hero` で差し替えられます。現在の写真は [Alpsdake 撮影の Parus minor (male).JPG](https://commons.wikimedia.org/wiki/File:Parus_minor_(male).JPG) で、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) に従い、リサイズして掲載しています。トップでは表示枠に合わせてトリミングし、SNS 共有画像でもクレジットを記載しています。
+
+## Vlog の書き方
+
+`src/content/en/vlog.md` の本文に、新しい記録から順に日付、見出し、本文を追加します。写真は `public/media/` に置き、Vlog からは `../media/` で参照すると、GitHub Pages のサブパスでも表示できます。動画は公開済みのURLを Markdown リンクにします。
+
+```markdown
+## 記録のタイトル
+
+2026-11-28
+
+ここに本文を書きます。
+
+![写真の説明](../media/field-note.jpg)
+
+[Watch the video](https://example.com/video)
+```
 
 ## GitHub Pages で公開
 

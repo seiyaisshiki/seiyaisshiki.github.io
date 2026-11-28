@@ -6,7 +6,7 @@ import '../styles/site.css';
 const { title, description, current } = Astro.props;
 const navigation = [
   ['Home', ''], ['Research', 'research/'], ['Publications', 'publications/'],
-  ['Presentations', 'presentations/'], ['CV', 'cv/'], ['Contact', 'contact/'],
+  ['Presentations', 'presentations/'], ['Vlog', 'vlog/'], ['CV', 'cv/'], ['Contact', 'contact/'],
 ];
 const fullTitle = current === '' ? `${profile.name} | Behavioral Ecology & Bioacoustics` : `${title} | ${profile.name}`;
 const canonical = Astro.site && new URL(sitePath(current), Astro.site);
