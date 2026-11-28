@@ -41,13 +41,11 @@ h1 { margin: 0; font-size: clamp(3.1rem, 7.1vw, 6.2rem); letter-spacing: -.065em
 .button { display: inline-flex; align-items: center; gap: 1.2rem; padding: .73rem 1rem; border: 1px solid var(--green); background: var(--green); color: white; text-decoration: none; font-size: .9rem; font-weight: 600; }
 .button:hover { background: #2b5546; }
 .text-link { font-size: .9rem; font-weight: 600; }
-.hero-visual { margin: 0; }
-.hero-visual img { width: 100%; aspect-ratio: 1.28; object-fit: cover; object-position: center 20%; background: #e2e7d7; }
+.hero-portrait { width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: right center; background: #e2e7d7; }
 figcaption { color: var(--muted); font-size: .76rem; line-height: 1.5; }
-.hero-visual figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; padding-top: .75rem; }
-.hero-visual i { padding-left: .4rem; }
 .interests { background: #ebefe3; border-block: 1px solid var(--line); }
-.interests-inner { padding-block: 2.8rem 3.05rem; }
+.interests-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); align-items: center; gap: 1.6rem 3rem; padding-block: 2.8rem 3.05rem; }
+.interests-photo { width: 100%; aspect-ratio: 117 / 64; object-fit: cover; }
 .interests h2 { margin: 0 0 1.25rem; font-size: 2rem; letter-spacing: -.035em; }
 .interests ul { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; list-style: none; }
 .interests li { border: 1px solid #c4cebf; color: var(--green); padding: .4rem .8rem; font-size: .88rem; }
@@ -70,8 +68,7 @@ figcaption { color: var(--muted); font-size: .76rem; line-height: 1.5; }
   .wrap { width: calc(100% - 40px); }
   .header-inner { flex-direction: column; align-items: flex-start; gap: .65rem; padding-block: .85rem; }
   nav { gap: .15rem 1rem; }
-  .hero { grid-template-columns: 1fr; }
-  .hero-visual img { aspect-ratio: 1.4; }
+  .hero, .interests-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   nav { display: grid; grid-template-columns: repeat(3, max-content); column-gap: 1.3rem; }

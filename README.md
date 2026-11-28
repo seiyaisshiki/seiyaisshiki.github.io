@@ -25,7 +25,7 @@ pnpm dev
 | CV の本文 | `src/content/en/cv.md` |
 | 連絡先の補足 | `src/content/en/contact.md` |
 | 所属・研究分野・メール・CV ファイル・トップ写真 | `src/data/profile.ts` |
-| SNS 共有画像 | `public/media/social-card.png`（1200 × 630 px） |
+| SNS 共有画像 | `public/media/duck.jpg`（1170 × 640 px） |
 
 Markdown 冒頭の `title` と `description` はページ見出しや検索・共有用メタデータに使われます。業績・発表は本文の案内文を削除して、年ごとの見出しと箇条書きで追記できます。掲載先や DOI があれば Markdown リンクで追加してください。
 
@@ -40,11 +40,15 @@ figures:
     caption: Add the caption and source here.
 ```
 
-トップ写真は `profile.ts` の `hero` で差し替えられます。現在の写真は [Alpsdake 撮影の Parus minor (male).JPG](https://commons.wikimedia.org/wiki/File:Parus_minor_(male).JPG) で、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) に従い、リサイズして掲載しています。トップでは表示枠に合わせてトリミングし、SNS 共有画像でもクレジットを記載しています。
+トップの顔写真と鳥の写真は、`profile.ts` の `portrait` と `birdPhoto` で差し替えられます。鳥の写真は SNS 共有画像にも使われます。差し替え時に画像の寸法が変わる場合は `src/layouts/SiteLayout.astro` の OGP 画像サイズも更新してください。
 
 ## Vlog の書き方
 
-`src/content/en/vlog.md` の本文に、新しい記録から順に日付、見出し、本文を追加します。写真は `public/media/` に置き、Vlog からは `../media/` で参照すると、GitHub Pages のサブパスでも表示できます。動画は公開済みのURLを Markdown リンクにします。
+1. GitHub で [vlog.md](https://github.com/seiyaisshiki/seiyaisshiki.github.io/blob/main/src/content/en/vlog.md) を開き、鉛筆アイコンを押します。
+2. 冒頭の `---` で囲まれた設定の下に、見出し・日付・本文を追加します。最新の記事を上に置くと見つけやすくなります。
+3. **Preview** で確認し、**Commit changes…** で `main` に保存します。GitHub Actions が自動で [Vlog ページ](https://seiyaisshiki.github.io/vlog/) を更新します。
+
+写真は `public/media/` に置き、Vlog からは `../media/` で参照します。動画は公開済みの URL を Markdown リンクにします。
 
 ```markdown
 ## 記録のタイトル

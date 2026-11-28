@@ -4,7 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { profile } from '../data/profile';
 import { sitePath } from '../lib/paths';
 
-const { hero } = profile;
+const { portrait, birdPhoto } = profile;
 const home = await getEntry('sections', 'en/home');
 const { Content } = await render(home!);
 ---
@@ -20,18 +20,15 @@ const { Content } = await render(home!);
         <a class="text-link" href={sitePath('cv/')}>View CV <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <figure class="hero-visual">
-      <img src={sitePath(hero.path)} alt={hero.alt} fetchpriority="high" />
-      <figcaption>
-        <span>{hero.label} {hero.scientificName && <i>{hero.scientificName}</i>}</span>
-        {hero.credit && <span><a href={hero.credit.source}>{hero.credit.author}</a> · <a href={hero.credit.licenseUrl}>{hero.credit.license}</a></span>}
-      </figcaption>
-    </figure>
+    <img class="hero-portrait" src={sitePath(portrait.path)} alt={portrait.alt} fetchpriority="high" />
   </section>
   <section class="interests">
     <div class="wrap interests-inner">
-      <h2>Research interests</h2>
-      <ul>{profile.fields.map((field) => <li>{field}</li>)}</ul>
+      <div>
+        <h2>Research interests</h2>
+        <ul>{profile.fields.map((field) => <li>{field}</li>)}</ul>
+      </div>
+      <img class="interests-photo" src={sitePath(birdPhoto.path)} alt={birdPhoto.alt} loading="lazy" />
     </div>
   </section>
 </SiteLayout>
