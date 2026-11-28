@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { profile } from '../data/profile';
+import { sitePath } from '../lib/paths';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('sections', ({ id }) => /^en\/[^/]+$/.test(id) && id !== 'en/home');
+  return entries.map((entry) => ({ params: { section: entry.id.slice(3) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const section = Astro.params.section;
+const { Content } = await render(entry);
+const { title, description, figures } = entry.data;
+const email = section === 'contact' && profile.email;
+const cv = section === 'cv' && profile.cv;
+---
+<SiteLayout {title} {description} current={`${section}/`}>
+  <section class="wrap inner-page">
+    <div class="page-heading"><h1>{title}</h1></div>
+    <div class:list={['prose', { 'research-prose': section === 'research' }]}>
+      <Content />
+      {section === 'contact' && !email && <p>Contact details will be added here.</p>}
+      {email && <p><a href={`mailto:${email}`}>{email}</a></p>}
+      {cv && <p><a class="button" href={sitePath(cv)}>Download CV (PDF)</a></p>}
+      {section === 'cv' && !cv && <p>The PDF CV will be added here.</p>}
+    </div>
+    {figures.length > 0 && (
+      <div class="figures">
+        {figures.map(({ path, alt, caption }) => (
+          <figure>
+            <img src={sitePath(path)} {alt} loading="lazy" />
+            {caption && <figcaption>{caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+  </section>
+</SiteLayout>
