@@ -4,16 +4,16 @@ description: Field notes and conference stories from Seiya Isshiki.
 figures:
   - path: media/ioc-2026/congress.jpg
     alt: "Seiya Isshiki beside the IOC2026 sign"
-    caption: "At the International Ornithological Congress"
+    caption: "Me at the International Ornithological Congress"
   - path: media/ioc-2026/wetlands.jpg
     alt: "Shallow wetlands stretching to the horizon"
     caption: "Wetlands in Yucatán"
   - path: media/ioc-2026/bird-in-flight.jpg
     alt: "A small bird in flight against dense green foliage"
-    caption: "A bird in flight"
+    caption: "Hummingbird"
   - path: media/ioc-2026/perched-bird.jpg
     alt: "A gray bird perched on a branch against a blue sky"
-    caption: "A birdwatching encounter"
+    caption: "Tropical Mockingbird"
   - path: media/ioc-2026/wetland-selfie.jpg
     alt: "Seiya Isshiki with wetlands in the background"
     caption: "Out by the wetlands"
@@ -22,7 +22,7 @@ figures:
     caption: "Tacos in Mérida"
   - path: media/ioc-2026/tacos-with-lime.jpg
     alt: "Tacos on a yellow plate with lime wedges"
-    caption: "More tacos, with lime"
+    caption: "Tacos in Mérida"
 ---
 
 ## Birds, friends, and tacos at IOC2026
