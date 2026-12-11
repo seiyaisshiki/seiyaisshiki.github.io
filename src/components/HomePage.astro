@@ -1,0 +1,41 @@
+---
+import { getEntry, render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { profile } from '../data/profile';
+import { sitePath } from '../lib/paths';
+import { localizedPath } from '../lib/language';
+
+const { portrait, birdPhoto } = profile;
+const language = Astro.currentLocale === 'ja' ? 'ja' : 'en';
+const japanese = language === 'ja';
+const home = await getEntry('sections', `${language}/home`);
+const href = (path: string) => sitePath(localizedPath(language, path));
+const fields = japanese
+  ? ['行動生態学', '生物音響学', '動物コミュニケーション', '進化生態学', '比較生物学']
+  : profile.fields;
+const { Content } = await render(home!);
+---
+<SiteLayout {...home!.data} current="">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{japanese ? '行動生態学' : 'Behavioral ecology'} <span>·</span> {japanese ? '生物音響学' : 'Bioacoustics'}</p>
+      <h1>{profile.name}</h1>
+      <p class="affiliation">{japanese ? '修士課程' : profile.position} <span>·</span> {japanese ? '千葉大学' : profile.affiliation}</p>
+      <div class="intro"><Content /></div>
+      <div class="hero-actions">
+        <a class="button" href={href('research/')}>{japanese ? '研究を見る' : 'Explore research'} <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={href('cv/')}>{japanese ? '経歴を見る' : 'View CV'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <img class="hero-portrait" src={sitePath(portrait.path)} alt={japanese ? '岩場を背景にした一色聖也の写真' : portrait.alt} fetchpriority="high" />
+  </section>
+  <section class="interests">
+    <div class="wrap interests-inner">
+      <div>
+        <h2>{japanese ? '研究分野' : 'Research interests'}</h2>
+        <ul>{fields.map((field) => <li>{field}</li>)}</ul>
+      </div>
+      <img class="interests-photo" src={sitePath(birdPhoto.path)} alt={japanese ? '水辺の木の杭に立つカモ' : birdPhoto.alt} loading="lazy" />
+    </div>
+  </section>
+</SiteLayout>

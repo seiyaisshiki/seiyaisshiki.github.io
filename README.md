@@ -48,7 +48,7 @@ figures:
 2. 冒頭の `---` で囲まれた設定の下に、見出し・日付・本文を追加します。最新の記事を上に置くと見つけやすくなります。
 3. **Preview** で確認し、**Commit changes…** で `main` に保存します。GitHub Actions が自動で [Vlog ページ](https://seiyaisshiki.github.io/vlog/) を更新します。
 
-写真は `public/media/` に置き、Vlog からは `../media/` で参照します。動画は公開済みの URL を Markdown リンクにします。
+写真は `public/media/` に置きます。日英両方のギャラリーに掲載する場合は、各 Markdown の冒頭にある `figures` に画像パスと各言語の説明を追加します。本文に直接挿入する場合、英語 Vlog では `../media/`、日本語 Vlog では `../../media/` を使います。動画は公開済みの URL を Markdown リンクにします。
 
 ```markdown
 ## 記録のタイトル
@@ -79,6 +79,6 @@ PAGES_ORIGIN=https://example.github.io PAGES_BASE_PATH=/homepage pnpm preview
 
 [Astro の GitHub Pages ガイド](https://docs.astro.build/en/guides/deploy/github/)
 
-## 日本語を追加する場合
+## 英語と日本語の更新
 
-英語の本文は `src/content/en/` にあり、英語 URL はルートに配置しています。日本語本文を `src/content/ja/` に作り、Astro の `i18n.locales` に `ja` を登録します。`src/pages/ja/` に日本語用ルートを追加し、共通レイアウトのナビゲーション、言語切替、相互の `hreflang` を登録してください。英語ページは既存の URL で維持できます。
+英語は `src/content/en/`、日本語は `src/content/ja/` にあります。両言語の同名ファイルを更新すると、ヘッダーの言語リンクで対応するページに移動できます。翻訳は Markdown に保存されるため、公開時に翻訳サービスや API は不要です。Vlog を両言語に載せる場合は、`en/vlog.md` と `ja/vlog.md` を編集してください。

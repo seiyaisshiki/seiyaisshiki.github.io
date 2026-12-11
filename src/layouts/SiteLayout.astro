@@ -1,19 +1,22 @@
 ---
 import { profile } from '../data/profile';
 import { sitePath } from '../lib/paths';
+import { localizedPath, navigation } from '../lib/language';
 import '../styles/site.css';
 
 const { title, description, current } = Astro.props;
-const navigation = [
-  ['Home', ''], ['Research', 'research/'], ['Publications', 'publications/'],
-  ['Presentations', 'presentations/'], ['Vlog', 'vlog/'], ['CV', 'cv/'], ['Contact', 'contact/'],
-];
-const fullTitle = current === '' ? `${profile.name} | Behavioral Ecology & Bioacoustics` : `${title} | ${profile.name}`;
-const canonical = Astro.site && new URL(sitePath(current), Astro.site);
+const language = Astro.currentLocale === 'ja' ? 'ja' : 'en';
+const japanese = language === 'ja';
+const otherLanguage = japanese ? 'en' : 'ja';
+const href = (path = '') => sitePath(localizedPath(language, path));
+const fullTitle = current === ''
+  ? `${profile.name} | ${japanese ? '行動生態学・生物音響学' : 'Behavioral Ecology & Bioacoustics'}`
+  : `${title} | ${profile.name}`;
+const canonical = Astro.site && new URL(href(current), Astro.site);
 const shareImage = Astro.site && new URL(sitePath(profile.birdPhoto.path), Astro.site);
 ---
 <!doctype html>
-<html lang={Astro.currentLocale ?? 'en'}>
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,6 +25,9 @@ const shareImage = Astro.site && new URL(sitePath(profile.birdPhoto.path), Astro
     <meta name="theme-color" content="#f8f8f2" />
     <link rel="icon" type="image/svg+xml" href={sitePath('favicon.svg')} />
     {canonical && <link rel="canonical" href={canonical.href} />}
+    {Astro.site && (['en', 'ja'] as const).map((locale) => (
+      <link rel="alternate" hreflang={locale} href={new URL(sitePath(localizedPath(locale, current)), Astro.site).href} />
+    ))}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={fullTitle} />
@@ -36,23 +42,28 @@ const shareImage = Astro.site && new URL(sitePath(profile.birdPhoto.path), Astro
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{japanese ? '本文へ移動' : 'Skip to content'}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={sitePath()}>
+        <a class="brand" href={href()}>
           <img src={sitePath('favicon.svg')} width="35" height="35" alt="" />
           <span>{profile.name}</span>
         </a>
-        <nav aria-label="Main navigation">
-          {navigation.map(([label, path]) => <a href={sitePath(path)} aria-current={current === path ? 'page' : undefined}>{label}</a>)}
-        </nav>
+        <div class="header-controls">
+          <nav aria-label={japanese ? 'メインナビゲーション' : 'Main navigation'}>
+            {navigation.map((item) => <a href={href(item.path)} aria-current={current === item.path ? 'page' : undefined}>{item[language]}</a>)}
+          </nav>
+          <a class="language-switch" href={sitePath(localizedPath(otherLanguage, current))} lang={otherLanguage} hreflang={otherLanguage}>
+            {japanese ? 'English' : '日本語'}
+          </a>
+        </div>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <div><strong>{profile.name}</strong><br /><span>{profile.affiliation}</span></div>
-        <a href={sitePath('contact/')}>Contact <span aria-hidden="true">↗</span></a>
+        <div><strong>{profile.name}</strong><br /><span>{japanese ? '千葉大学' : profile.affiliation}</span></div>
+        <a href={href('contact/')}>{japanese ? '連絡先' : 'Contact'} <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
   </body>

@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import SectionPage from '../../components/SectionPage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('sections', ({ id }) => /^ja\/[^/]+$/.test(id) && id !== 'ja/home');
+  return entries.map((entry) => ({ params: { section: entry.id.slice(3) }, props: { entry } }));
+}
+---
+<SectionPage entry={Astro.props.entry} />
